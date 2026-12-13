@@ -1,27 +1,22 @@
-# Python-generated files
+# Python
 __pycache__/
-*.py[oc]
+*.py[cod]
+*.egg-info/
 build/
 dist/
 wheels/
-*.egg-info
 
 # Virtual environments
-.venv
-.dev.vars
-# Python
 .venv/
-__pycache__/
-*.py[cod]
 
-# Cloudflare
-.wrangler/
+# Secrets
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
 
-# Node
-node_modules/
-
-# Generated Python Worker modules
+# Cloudflare
+.wrangler/
 python_modules/
+
+# Node.js
+node_modules/
