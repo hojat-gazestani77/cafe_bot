@@ -1,0 +1,16 @@
+[project]
+name = "cafe-bot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.0",
+    "python-telegram-bot>=22.8",
+]
+
+[dependency-groups]
+dev = [
+    "workers-py>=1.17.10",
+    "workers-runtime-sdk>=1.9.7",
+]
