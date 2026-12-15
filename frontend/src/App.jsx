@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 
 const sampleTrips = [
   {
     id: 1,
+    image: '/images/trip-mountain.jpg',
     name: 'ماجراجویی آخر هفته در کوهستان',
     location: 'مقصد کوهستانی',
     date: 'تاریخ به‌زودی اعلام می‌شود',
@@ -12,10 +13,12 @@ const sampleTrips = [
     elevation: '۶۵۰+ متر',
     description:
       'یک برنامه یک‌روزه کوهنوردی با چشم‌اندازهای زیبا و همراهی یک گروه دوستانه.',
-    spots: 'ظرفیت محدود',
+    capacity: 12,
+    spotsLabel: 'ظرفیت محدود',
   },
   {
     id: 2,
+    image: '/images/trip-forest.jpg',
     name: 'مسیر جنگل و خط‌الرأس',
     location: 'مقصد کوهستانی',
     date: 'تاریخ به‌زودی اعلام می‌شود',
@@ -24,10 +27,12 @@ const sampleTrips = [
     elevation: '۳۰۰+ متر',
     description:
       'یک پیمایش دوستانه در مسیرهای جنگلی و ارتفاعات خوش‌منظره.',
-    spots: 'ثبت درخواست آزاد است',
+    capacity: 40,
+    spotsLabel: 'ثبت درخواست آزاد است',
   },
   {
     id: 3,
+    image: '/images/trip-summit.jpg',
     name: 'چالش ارتفاعات بلند',
     location: 'مقصد کوهستانی',
     date: 'تاریخ به‌زودی اعلام می‌شود',
@@ -36,7 +41,8 @@ const sampleTrips = [
     elevation: '۱۱۰۰+ متر',
     description:
       'یک مسیر چالش‌برانگیزتر برای کوهنوردان باتجربه و علاقه‌مند به ارتفاع.',
-    spots: 'ظرفیت محدود',
+    capacity: 8,
+    spotsLabel: 'ظرفیت محدود',
   },
 ]
 
@@ -62,6 +68,22 @@ function App() {
       return matchesDifficulty && matchesSearch
     })
   }, [activeFilter, search])
+
+  useEffect(() => {
+    if (!selectedTrip) return
+
+    const onKey = (event) => {
+      if (event.key === 'Escape') setSelectedTrip(null)
+    }
+
+    window.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [selectedTrip])
 
   function requestToJoin(tripId) {
     setRequestedTrips((current) =>
@@ -101,6 +123,11 @@ function App() {
         </div>
 
         <div className="hero-decoration" aria-hidden="true">
+          <img
+            className="hero-image"
+            src="/images/denali-hero.png"
+            alt=""
+          />
           <span className="sun" />
           <span className="mountain mountain-back" />
           <span className="mountain mountain-front" />
@@ -153,8 +180,12 @@ function App() {
             return (
               <article className="trip-card" key={trip.id}>
                 <div className={`trip-art trip-art-${trip.id}`}>
+                  <img
+                    className="trip-card-image"
+                    src={trip.image}
+                    alt={trip.name}
+                  />
                   <span className="trip-art-label">برنامه کوهنوردی</span>
-                  <span className="trip-art-symbol" aria-hidden="true">▲</span>
                   <span className="difficulty-tag">{trip.difficulty}</span>
                 </div>
 
@@ -170,7 +201,7 @@ function App() {
                   </div>
 
                   <div className="trip-card-footer">
-                    <span className="spots-label">{trip.spots}</span>
+                    <span className="spots-label">{trip.spotsLabel}</span>
                     <div className="trip-actions">
                       <button
                         className="details-button"
@@ -231,7 +262,7 @@ function App() {
               <div><span>مسافت</span><strong>{selectedTrip.distance}</strong></div>
               <div><span>افزایش ارتفاع</span><strong>{selectedTrip.elevation}</strong></div>
               <div><span>زمان برنامه</span><strong>{selectedTrip.date}</strong></div>
-              <div><span>ظرفیت</span><strong>{selectedTrip.spots}</strong></div>
+              <div><span>ظرفیت</span><strong>{selectedTrip.capacity}</strong></div>
             </div>
 
             <button
