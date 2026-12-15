@@ -1,0 +1,786 @@
+.app-shell {
+  width: 100%;
+  overflow: hidden;
+}
+
+.topbar {
+  height: 76px;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.brand-mark {
+  color: #477a58;
+  font-size: 25px;
+}
+
+.top-nav {
+  display: flex;
+  gap: 34px;
+}
+
+.nav-link {
+  color: #68736c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: #315d40;
+}
+
+.profile-button {
+  border: 1px solid #dfe5dc;
+  border-radius: 30px;
+  background: white;
+  padding: 10px 20px;
+  color: #35453a;
+  font-weight: 600;
+}
+
+.hero {
+  position: relative;
+  min-height: 420px;
+  max-width: 1200px;
+  margin: 12px auto 0;
+  padding: 75px 70px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #e8eee4;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 510px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #5b8062;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero h1,
+.section-heading h2,
+.about-section h2 {
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -1.5px;
+}
+
+.hero h1 {
+  margin: 0;
+  color: #203b2c;
+  font-size: clamp(42px, 5vw, 62px);
+  line-height: 1.12;
+}
+
+.hero-description {
+  max-width: 420px;
+  margin: 20px 0 28px;
+  color: #5c6b60;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: 8px;
+  padding: 14px 20px;
+  background: #315d40;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.primary-link:hover,
+.join-button:hover:not(:disabled) {
+  background: #244b32;
+}
+
+.hero-decoration {
+  position: absolute;
+  inset: 0 0 0 48%;
+  overflow: hidden;
+}
+
+.sun {
+  position: absolute;
+  top: 55px;
+  right: 120px;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: #d7b87b;
+  opacity: .8;
+}
+
+.mountain {
+  position: absolute;
+  bottom: -100px;
+  width: 0;
+  height: 0;
+  border-left: 220px solid transparent;
+  border-right: 220px solid transparent;
+  border-bottom: 330px solid #9aaf9b;
+}
+
+.mountain-back {
+  right: 130px;
+  border-bottom-color: #b6c6b0;
+}
+
+.mountain-front {
+  right: -80px;
+  bottom: -145px;
+  border-left-width: 280px;
+  border-right-width: 280px;
+  border-bottom-width: 390px;
+  border-bottom-color: #718e77;
+}
+
+.mountain-small {
+  right: 300px;
+  bottom: -180px;
+  border-left-width: 160px;
+  border-right-width: 160px;
+  border-bottom-width: 260px;
+  border-bottom-color: #8ca48d;
+}
+
+.trips-section {
+  max-width: 1200px;
+  margin: 82px auto;
+  padding: 0 28px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.section-heading h2,
+.about-section h2 {
+  margin: 0;
+  color: #243b2c;
+  font-size: 34px;
+}
+
+.section-description {
+  margin: 10px 0 0;
+  color: #788179;
+  font-size: 14px;
+}
+
+.sample-label {
+  border-radius: 20px;
+  padding: 8px 13px;
+  background: #edf2e9;
+  color: #5a775e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.trip-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 30px 0 24px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 260px;
+  border: 1px solid #e3e7df;
+  border-radius: 8px;
+  padding: 11px 14px;
+  background: white;
+  color: #829087;
+}
+
+.search-box input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: #263a2d;
+  background: transparent;
+  font-size: 13px;
+}
+
+.filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-button {
+  border: 1px solid #e2e7df;
+  border-radius: 22px;
+  padding: 9px 16px;
+  background: white;
+  color: #647168;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-button.selected {
+  border-color: #315d40;
+  background: #315d40;
+  color: white;
+}
+
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.trip-card {
+  overflow: hidden;
+  border: 1px solid #e9ece5;
+  border-radius: 13px;
+  background: white;
+  box-shadow: 0 5px 20px rgb(34 55 38 / 4%);
+}
+
+.trip-art {
+  position: relative;
+  height: 175px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #dce8d9, #9fb69f);
+}
+
+.trip-art::before,
+.trip-art::after {
+  position: absolute;
+  bottom: -65px;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-bottom: 240px solid #78957d;
+  content: '';
+}
+
+.trip-art::before {
+  left: -40px;
+}
+
+.trip-art::after {
+  right: -100px;
+  border-bottom-color: #587a61;
+}
+
+.trip-art-2 {
+  background: linear-gradient(145deg, #e7e8d5, #b2c6a5);
+}
+
+.trip-art-2::before {
+  border-bottom-color: #879d75;
+}
+
+.trip-art-2::after {
+  border-bottom-color: #647f5c;
+}
+
+.trip-art-3 {
+  background: linear-gradient(145deg, #d9e1df, #91a8a4);
+}
+
+.trip-art-3::before {
+  border-bottom-color: #7d9690;
+}
+
+.trip-art-3::after {
+  border-bottom-color: #4d706b;
+}
+
+.trip-art-label {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: 18px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.trip-art-symbol {
+  position: absolute;
+  z-index: 2;
+  top: 45px;
+  left: 48%;
+  color: rgb(255 255 255 / 55%);
+  font-size: 55px;
+}
+
+.difficulty-tag {
+  position: absolute;
+  z-index: 3;
+  right: 14px;
+  bottom: 14px;
+  border-radius: 20px;
+  padding: 6px 11px;
+  background: white;
+  color: #46664d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.trip-card-content {
+  padding: 19px;
+}
+
+.trip-location {
+  margin: 0 0 7px;
+  color: #6b886f;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+
+.trip-card h3 {
+  margin: 0;
+  color: #263c2e;
+  font-family: 'Manrope', sans-serif;
+  font-size: 18px;
+}
+
+.trip-description {
+  min-height: 62px;
+  margin: 10px 0 17px;
+  color: #788179;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.trip-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid #edf0ea;
+  color: #657369;
+  font-size: 11px;
+}
+
+.trip-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #edf0ea;
+  padding-top: 14px;
+}
+
+.spots-label {
+  color: #79837b;
+  font-size: 11px;
+}
+
+.join-button {
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 13px;
+  background: #315d40;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.join-button.requested,
+.join-button:disabled {
+  background: #e6eee5;
+  color: #55745a;
+  cursor: default;
+}
+
+.empty-state {
+  padding: 40px;
+  text-align: center;
+  color: #788179;
+}
+
+.about-section {
+  padding: 65px 24px;
+  background: #edf1e9;
+  text-align: center;
+}
+
+.about-section p:last-child {
+  max-width: 580px;
+  margin: 18px auto 0;
+  color: #6e7c70;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer {
+  max-width: 1200px;
+  margin: auto;
+  padding: 28px;
+  display: flex;
+  justify-content: space-between;
+  color: #7c867d;
+  font-size: 12px;
+}
+
+.footer span:first-child {
+  color: #315d40;
+  font-weight: 800;
+}
+
+@media (max-width: 850px) {
+  .hero {
+    margin: 0 16px;
+    padding: 60px 35px;
+  }
+
+  .hero-decoration {
+    opacity: .45;
+  }
+
+  .trip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trip-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    height: 65px;
+    padding: 0 18px;
+  }
+
+  .top-nav {
+    display: none;
+  }
+
+  .hero {
+    min-height: 390px;
+    padding: 48px 25px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero-decoration {
+    inset-left: 25%;
+    opacity: .3;
+  }
+
+  .trips-section {
+    margin: 58px auto;
+    padding: 0 18px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .section-heading h2,
+  .about-section h2 {
+    font-size: 28px;
+  }
+
+  .sample-label {
+    white-space: nowrap;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .trip-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    gap: 12px;
+    flex-direction: column;
+  }
+}
+
+/* Summit Weekend — Persian orange theme */
+
+:root {
+  --primary: #e87924;
+  --primary-dark: #c65d13;
+  --primary-light: #fff0df;
+  --background: #faf8f4;
+  --surface: #ffffff;
+  --text: #292521;
+  --muted: #82786e;
+  --border: #eee5da;
+}
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+button,
+input {
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+.brand-mark,
+.footer span:first-child {
+  color: var(--primary);
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: var(--primary-dark);
+}
+
+.profile-button {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.hero {
+  background: #fff0df;
+}
+
+.hero h1,
+.section-heading h2,
+.about-section h2 {
+  color: #39291e;
+}
+
+.eyebrow {
+  color: var(--primary-dark);
+}
+
+.hero-description,
+.section-description {
+  color: #76695e;
+}
+
+.primary-link,
+.join-button {
+  background: var(--primary);
+}
+
+.primary-link:hover,
+.join-button:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.sun {
+  background: #f5a044;
+}
+
+.mountain-back {
+  border-bottom-color: #e8b77f;
+}
+
+.mountain-front {
+  border-bottom-color: #d98b4d;
+}
+
+.mountain-small {
+  border-bottom-color: #efad69;
+}
+
+.sample-label {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.search-box,
+.filter-button,
+.trip-card {
+  border-color: var(--border);
+}
+
+.search-box {
+  color: var(--muted);
+}
+
+.search-box input {
+  color: var(--text);
+}
+
+.filter-button {
+  color: #76695e;
+}
+
+.filter-button.selected {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+}
+
+.trip-art {
+  background: linear-gradient(145deg, #f8d7b5, #e99a57);
+}
+
+.trip-art::before {
+  border-bottom-color: #d68a4d;
+}
+
+.trip-art::after {
+  border-bottom-color: #b96735;
+}
+
+.trip-art-2 {
+  background: linear-gradient(145deg, #f8e2c6, #e9aa70);
+}
+
+.trip-art-2::before {
+  border-bottom-color: #dc985c;
+}
+
+.trip-art-2::after {
+  border-bottom-color: #bd7440;
+}
+
+.trip-art-3 {
+  background: linear-gradient(145deg, #f1d3b9, #d98a57);
+}
+
+.trip-art-3::before {
+  border-bottom-color: #c47d4d;
+}
+
+.trip-art-3::after {
+  border-bottom-color: #a95f38;
+}
+
+.difficulty-tag {
+  color: var(--primary-dark);
+}
+
+.trip-location {
+  color: var(--primary-dark);
+}
+
+.trip-card h3 {
+  color: #39291e;
+}
+
+.trip-description,
+.trip-facts,
+.spots-label {
+  color: #82786e;
+}
+
+.join-button.requested,
+.join-button:disabled {
+  background: #fff0df;
+  color: #a95720;
+}
+
+.about-section {
+  background: #fff0df;
+}
+
+.about-section p:last-child {
+  color: #76695e;
+}
+
+.footer {
+  color: #82786e;
+}
+
+.trip-actions { display: flex; gap: 0.5rem; }
+
+.details-button {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.trip-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.trip-modal {
+  position: relative;
+  background: #fffaf3;          /* warm cream — adjust to your token */
+  color: #2b1d0e;
+  border-radius: 1.25rem;
+  max-width: 32rem;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+  direction: rtl;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;                 /* RTL: close on the left */
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-description { line-height: 1.8; }
+
+.modal-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.modal-facts > div {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.modal-facts span { font-size: 0.75rem; opacity: 0.7; }
+
+.modal-join-button { width: 100%; margin-top: 0.5rem; }
